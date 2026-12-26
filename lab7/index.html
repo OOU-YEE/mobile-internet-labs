@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>年会抽奖 · Lucky Draw</title>
+  <link rel="stylesheet" href="raffle.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>年会抽奖</h1>
+        <span class="brand-sub">Annual Lucky Draw</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="ghost-btn theme-btn" id="btnTheme" aria-label="切换深色模式" title="切换深色模式">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">☾</span>
+        </button>
+        <button type="button" class="ghost-btn" id="btnConfig">抽奖配置</button>
+        <button type="button" class="ghost-btn" id="btnResults">抽奖结果</button>
+      </div>
+    </header>
+
+    <section class="screen" aria-label="抽奖大屏">
+      <span class="screen-ring" aria-hidden="true"></span>
+      <span class="screen-dots" aria-hidden="true"></span>
+      <div class="screen-meta">
+        <span class="screen-prize" id="screenPrize">一等奖</span>
+        <span class="screen-dot"></span>
+        <span id="screenHint">点击开始抽奖</span>
+      </div>
+      <div class="screen-name is-idle" id="bigName">准备开始</div>
+      <div class="screen-status">
+        <span>剩余名额 <b id="statQuota">1</b></span>
+        <span>抽奖池 <b id="statPool">12</b> 人</span>
+        <span>已抽 <b id="statDone">0 / 1</b></span>
+      </div>
+    </section>
+
+    <div class="wall-head">
+      <div class="wall-title">
+        <h2>全员名单</h2>
+        <span class="wall-count" id="wallCount">12 人</span>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span class="legend-item"><i class="legend-dot dot-normal"></i>待抽</span>
+        <span class="legend-item"><i class="legend-dot dot-rolling"></i>滚动中</span>
+        <span class="legend-item"><i class="legend-dot dot-win"></i>已中奖</span>
+      </div>
+    </div>
+
+    <section class="wall" id="wall" aria-label="人员照片墙"></section>
+
+    <footer class="dock">
+      <div class="dock-left">
+        <label class="field-label" for="prizeSelect">当前奖项</label>
+        <span class="select-wrap">
+          <select id="prizeSelect" class="select"></select>
+        </span>
+        <span class="dock-tip" id="dockTip"></span>
+      </div>
+      <div class="dock-right">
+        <span class="kbd-hint"><kbd>Space</kbd>开始 / 暂停</span>
+        <button type="button" class="primary-btn" id="btnRoll">开始抽奖</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal hide" id="configModal" role="dialog" aria-modal="true" aria-labelledby="configTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Settings</span>
+          <h2 id="configTitle">抽奖配置</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close="configModal" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="field-label" for="namesInput">人员名单（每行一个，或用逗号、顿号、空格分隔）</label>
+          <textarea id="namesInput" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <span class="field-label">各奖项人数</span>
+          <div class="quota-grid" id="quotaGrid"></div>
+        </div>
+        <label class="switch-row" for="excludeToggle">
+          <input type="checkbox" id="excludeToggle">
+          <span class="switch-text">
+            <span>排除已中奖人员</span>
+            <small>开启后中奖者不再参与后续抽奖</small>
+          </span>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="ghost-btn" data-close="configModal">取消</button>
+        <button type="button" class="primary-btn" id="btnApplyConfig">应用配置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hide" id="resultsModal" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Results</span>
+          <h2 id="resultsTitle">抽奖结果</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close="resultsModal" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body" id="resultsBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="ghost-btn" data-close="resultsModal">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="raffle.js"></script>
+</body>
+</html>
