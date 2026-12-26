@@ -39,7 +39,7 @@ body {
 }
 
 .page {
-  width: min(960px, 100%);
+  width: min(1100px, 100%);
   margin: 0 auto;
   padding: 72px 24px 40px;
 }
@@ -72,7 +72,7 @@ body {
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -173,6 +173,12 @@ body {
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 13px;
+}
+
+@media (max-width: 960px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 720px) {

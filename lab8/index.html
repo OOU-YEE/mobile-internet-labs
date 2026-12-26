@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邀请函分步绘制器</title>
+  <link rel="stylesheet" href="invitation.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <div>
+          <p class="eyebrow">CANVAS 2D · DOM EVENTS</p>
+          <h1>邀请函分步绘制器</h1>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="meta-pill">实验 8</span>
+        <span class="meta-copy">540 × 960 @ 2x</span>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="切换到深色模式"
+          aria-pressed="false"
+        >
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+          <span id="themeToggleText">深色模式</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel steps-panel" aria-label="绘制步骤">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">STEPS</p>
+            <h2>绘制步骤</h2>
+          </div>
+          <span class="panel-count">7</span>
+        </div>
+
+        <nav class="step-list" aria-label="步骤导航">
+          <button type="button" class="step-btn" data-step="1">
+            <span class="step-no">5.1</span>
+            <span class="step-name">介绍</span>
+          </button>
+          <button type="button" class="step-btn" data-step="2">
+            <span class="step-no">5.2</span>
+            <span class="step-name">坐标系</span>
+          </button>
+          <button type="button" class="step-btn" data-step="3">
+            <span class="step-no">5.3.1</span>
+            <span class="step-name">直线</span>
+          </button>
+          <button type="button" class="step-btn" data-step="4">
+            <span class="step-no">5.3.2</span>
+            <span class="step-name">矩形</span>
+          </button>
+          <button type="button" class="step-btn" data-step="5">
+            <span class="step-no">5.3.3</span>
+            <span class="step-name">弧形</span>
+          </button>
+          <button type="button" class="step-btn" data-step="6">
+            <span class="step-no">5.3.4</span>
+            <span class="step-name">文本</span>
+          </button>
+          <button type="button" class="step-btn" data-step="7">
+            <span class="step-no">5.3.5</span>
+            <span class="step-name">图像</span>
+          </button>
+        </nav>
+
+        <p class="keyboard-tip"><kbd>←</kbd><kbd>→</kbd> 切换步骤</p>
+      </aside>
+
+      <section class="canvas-column" aria-label="画布区域">
+        <div class="stage">
+          <div class="stage-topline">
+            <span>LIVE CANVAS</span>
+            <span>1080 × 1920</span>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="scene" width="1080" height="1920" aria-label="活动邀请函分步绘制画布">
+              当前浏览器不支持 Canvas。
+            </canvas>
+          </div>
+
+          <div class="stage-caption" aria-live="polite">
+            <span id="stepCounter">00 / 07</span>
+            <span id="stepHint">尚未开始 · 点击步骤按钮或按 → 开始绘制</span>
+          </div>
+
+          <div class="controls" role="group" aria-label="绘制控制">
+            <button type="button" class="control-btn" id="prevBtn">← 上一步</button>
+            <button type="button" class="control-btn" id="nextBtn">下一步 →</button>
+            <button type="button" class="control-btn control-btn--primary" id="allBtn">全部绘制</button>
+            <button type="button" class="control-btn control-btn--ghost" id="resetBtn">清空重来</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel info-panel" aria-label="步骤说明">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow" id="panelEyebrow">READY</p>
+            <h2 id="panelTitle">准备开始</h2>
+          </div>
+        </div>
+
+        <p class="panel-description" id="panelDescription">
+          画布已完成 2 倍屏初始化。选择左侧步骤，或按键盘 → 开始逐步绘制。
+        </p>
+
+        <div class="info-block">
+          <h3>API 标签</h3>
+          <div class="tag-list" id="panelTags"></div>
+        </div>
+
+        <div class="info-block">
+          <h3>关键代码</h3>
+          <pre class="code-block"><code id="panelCode"></code></pre>
+        </div>
+
+        <div class="info-block pitfall-block">
+          <h3>易错点</h3>
+          <p id="panelPitfall"></p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="invitation.js"></script>
+</body>
+</html>
