@@ -3,296 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="实验五 JavaScript 综合应用：五步配置岗位、功能模块、UI 风格与后端参数，生成工作台提示词。">
-  <title>工作台提示词生成器｜实验五 JavaScript 综合应用</title>
-  <link rel="stylesheet" href="style.css">
+  <title>移动互联网开发课程实验</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="landing.css">
 </head>
 <body>
-  <div class="app-shell">
+  <main class="page">
     <header class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">实验五 · JavaScript 综合应用</p>
-        <h1>工作台提示词生成器</h1>
-        <p class="hero-desc">五步配置岗位、功能模块、UI 风格与后端参数，生成可直接使用的工作台需求提示词。</p>
-      </div>
-      <div class="hero-side">
-        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" title="切换深色/浅色模式">
-          <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb"></span></span>
-          <span class="theme-toggle-label">深色模式</span>
-        </button>
-        <div class="hero-meta" aria-label="配置数据概览">
-          <div class="meta-chip"><strong>23</strong><span>岗位模板</span></div>
-          <div class="meta-chip"><strong>50</strong><span>模块 / 岗位</span></div>
-          <div class="meta-chip"><strong>5</strong><span>配置步骤</span></div>
-        </div>
-      </div>
+      <p class="eyebrow">移动互联网开发 · 课程实验</p>
+      <h1>两个纯前端项目</h1>
+      <p class="lead">工作台提示词生成器与个人工作台，均可直接在线体验，数据保存在浏览器本地。</p>
     </header>
 
-    <nav class="stepper-wrap" aria-label="向导步骤">
-      <ol class="stepper" id="stepper">
-        <li>
-          <button class="step active" type="button" data-step="1" aria-current="step">
-            <span class="step-number">1</span>
-            <span class="step-text"><span class="step-title">选择岗位</span><span class="step-sub">确定业务场景</span></span>
-          </button>
-        </li>
-        <li>
-          <button class="step" type="button" data-step="2">
-            <span class="step-number">2</span>
-            <span class="step-text"><span class="step-title">功能模块</span><span class="step-sub">选择 5 类能力</span></span>
-          </button>
-        </li>
-        <li>
-          <button class="step" type="button" data-step="3">
-            <span class="step-number">3</span>
-            <span class="step-text"><span class="step-title">UI 设计</span><span class="step-sub">风格与布局</span></span>
-          </button>
-        </li>
-        <li>
-          <button class="step" type="button" data-step="4">
-            <span class="step-number">4</span>
-            <span class="step-text"><span class="step-title">参数与后端</span><span class="step-sub">数据与登录</span></span>
-          </button>
-        </li>
-        <li>
-          <button class="step" type="button" data-step="5">
-            <span class="step-number">5</span>
-            <span class="step-text"><span class="step-title">生成提示词</span><span class="step-sub">复制与导出</span></span>
-          </button>
-        </li>
-      </ol>
-    </nav>
-
-    <main class="wizard-card">
-      <section class="panel active" id="panel-1" data-panel="1" aria-labelledby="heading-1">
-        <div class="panel-head">
-          <div>
-            <p class="panel-kicker">Step 01</p>
-            <h2 id="heading-1">选择工作台岗位</h2>
-            <p>先确定工作台服务的业务角色，后续功能模块会按岗位自动匹配。</p>
-          </div>
-          <span class="panel-badge" id="roleCountBadge">23 个岗位</span>
+    <section class="cards" aria-label="实验项目">
+      <article class="card">
+        <div class="card-head">
+          <span class="card-index">01</span>
+          <h2>工作台提示词生成器</h2>
         </div>
-        <div class="role-grid" id="roleGrid"></div>
-      </section>
+        <p class="card-desc">按五步向导选择岗位与功能模块，生成可直接使用的个人工作台提示词，支持一键复制与导出。</p>
+        <ul class="tags">
+          <li>五步向导</li>
+          <li>23 个岗位</li>
+          <li>深色模式</li>
+        </ul>
+        <a class="card-link" href="prompt-generator/">打开项目</a>
+      </article>
 
-      <section class="panel" id="panel-2" data-panel="2" aria-labelledby="heading-2">
-        <div class="panel-head">
-          <div>
-            <p class="panel-kicker">Step 02</p>
-            <h2 id="heading-2">选择功能模块</h2>
-            <p>每个岗位预置 5 类共 50 个模块，已选模块使用 Set 去重保存。</p>
-          </div>
-          <div class="module-count" id="moduleCount" aria-live="polite">已选 0 / 50</div>
+      <article class="card">
+        <div class="card-head">
+          <span class="card-index">02</span>
+          <h2>个人工作台</h2>
         </div>
+        <p class="card-desc">包含我的总览、学习与生活模块、四件套清单、学习日历、localStorage 持久化与 JSON 导入导出。</p>
+        <ul class="tags">
+          <li>学习日历</li>
+          <li>localStorage</li>
+          <li>深色模式</li>
+        </ul>
+        <a class="card-link" href="workbench/">打开项目</a>
+      </article>
+    </section>
 
-        <div class="module-context" id="moduleContext"></div>
-
-        <div class="module-toolbar">
-          <label class="search-box" for="moduleSearch">
-            <span class="search-label">搜索模块</span>
-            <input type="search" id="moduleSearch" placeholder="输入模块名称或分类关键词" autocomplete="off">
-          </label>
-          <div class="module-actions">
-            <button type="button" class="btn btn-secondary" id="selectAllModulesBtn">全部全选</button>
-            <button type="button" class="btn btn-ghost" id="clearModulesBtn">清空</button>
-          </div>
-        </div>
-
-        <div class="progress-track" aria-hidden="true">
-          <div class="progress-bar" id="moduleProgressBar"></div>
-        </div>
-
-        <div class="module-categories" id="moduleCategories"></div>
-      </section>
-
-      <section class="panel" id="panel-3" data-panel="3" aria-labelledby="heading-3">
-        <div class="panel-head">
-          <div>
-            <p class="panel-kicker">Step 03</p>
-            <h2 id="heading-3">UI 设计与主题</h2>
-            <p>选择整体风格、主题色与页面布局，右侧会实时展示设计方向。</p>
-          </div>
-        </div>
-
-        <div class="design-grid">
-          <div class="design-controls">
-            <section class="option-section" aria-labelledby="styleSectionTitle">
-              <div class="section-label">
-                <h3 id="styleSectionTitle">整体风格</h3>
-                <span class="section-hint" id="styleSelectedHint">极简现代</span>
-              </div>
-              <div class="style-grid" id="styleGrid"></div>
-            </section>
-
-            <section class="option-section" aria-labelledby="colorSectionTitle">
-              <div class="section-label">
-                <h3 id="colorSectionTitle">主题色</h3>
-                <span class="section-hint" id="themeColorHex">#2563eb</span>
-              </div>
-              <div class="color-row" id="colorSwatches"></div>
-              <label class="custom-color" for="customThemeColor">
-                <input type="color" id="customThemeColor" value="#2563eb" aria-label="自定义主题色">
-                <span><strong>自定义取色</strong><small>点击色块选择任意主题色</small></span>
-              </label>
-            </section>
-
-            <section class="option-section" aria-labelledby="layoutSectionTitle">
-              <div class="section-label">
-                <h3 id="layoutSectionTitle">页面布局</h3>
-                <span class="section-hint" id="layoutSelectedHint">左侧导航</span>
-              </div>
-              <div class="layout-grid" id="layoutGrid"></div>
-            </section>
-          </div>
-
-          <aside class="preview-card" aria-label="UI 实时预览">
-            <div class="preview-card-head">
-              <span>实时预览</span>
-              <span class="preview-live">LIVE</span>
-            </div>
-            <div class="ui-preview" id="uiPreview" data-style="minimal" data-layout="sidebar">
-              <div class="preview-chrome">
-                <span></span><span></span><span></span>
-                <em>工作台预览</em>
-              </div>
-              <div class="preview-body">
-                <div class="preview-nav">
-                  <b></b><i></i><i></i><i></i>
-                </div>
-                <div class="preview-main">
-                  <div class="preview-head"><strong></strong><span></span></div>
-                  <div class="preview-cards"><div></div><div></div><div></div></div>
-                  <div class="preview-lines"><span></span><span></span><span></span></div>
-                </div>
-                <div class="preview-extra"><span></span><span></span><span></span></div>
-              </div>
-            </div>
-            <p class="preview-caption" id="uiPreviewCaption">极简现代 · #2563eb · 左侧导航</p>
-            <p class="preview-note">预览用于展示风格与布局方向，最终效果由生成提示词描述。</p>
-          </aside>
-        </div>
-      </section>
-
-      <section class="panel" id="panel-4" data-panel="4" aria-labelledby="heading-4">
-        <div class="panel-head">
-          <div>
-            <p class="panel-kicker">Step 04</p>
-            <h2 id="heading-4">参数与后端配置</h2>
-            <p>补充数据存储、登录、示例数据与页面规模等要求，生成时会写入提示词。</p>
-          </div>
-        </div>
-
-        <div class="params-grid">
-          <form class="params-form" id="paramsForm" novalidate>
-            <div class="form-grid">
-              <div class="field field--full">
-                <label for="storageSelect">数据存储方式</label>
-                <select id="storageSelect" name="storage"></select>
-                <p class="hint">决定数据保存位置与后端依赖。</p>
-              </div>
-
-              <fieldset class="field field--full">
-                <legend>是否需要登录</legend>
-                <div class="radio-group">
-                  <label class="radio-option">
-                    <input type="radio" name="needLogin" value="yes" checked>
-                    <span>需要登录</span>
-                  </label>
-                  <label class="radio-option">
-                    <input type="radio" name="needLogin" value="no">
-                    <span>无需登录</span>
-                  </label>
-                </div>
-                <p class="hint">需要登录时会包含身份验证、角色权限与审计相关要求。</p>
-              </fieldset>
-
-              <div class="field">
-                <label for="sampleCount">示例数据条数</label>
-                <div class="input-with-unit">
-                  <input type="number" id="sampleCount" name="sampleCount" min="0" max="1000" step="1" value="20" inputmode="numeric">
-                  <span>条</span>
-                </div>
-                <p class="field-error" id="sampleCountError" role="alert"></p>
-              </div>
-
-              <div class="field">
-                <label for="pageCount">页面数量</label>
-                <div class="input-with-unit">
-                  <input type="number" id="pageCount" name="pageCount" min="1" max="30" step="1" value="6" inputmode="numeric">
-                  <span>页</span>
-                </div>
-                <p class="field-error" id="pageCountError" role="alert"></p>
-              </div>
-
-              <div class="field field--full">
-                <span class="label-text">统计图表</span>
-                <label class="switch-row" for="enableCharts">
-                  <input type="checkbox" id="enableCharts" name="enableCharts" checked>
-                  <span class="switch" aria-hidden="true"></span>
-                  <span class="switch-copy">
-                    <strong>生成统计图表</strong>
-                    <small>包含趋势、占比或排行类图表模块</small>
-                  </span>
-                </label>
-              </div>
-
-              <div class="field field--full">
-                <label for="notes">其他补充说明</label>
-                <textarea id="notes" name="notes" rows="4" maxlength="300" placeholder="例如：侧边栏整体折叠，分组子模块折叠；首页突出待办与异常提醒。"></textarea>
-                <p class="hint"><span id="notesCount">0</span> / 300</p>
-              </div>
-            </div>
-          </form>
-
-          <aside class="summary-card" aria-label="当前配置摘要">
-            <div class="summary-card-head">
-              <h3>当前配置摘要</h3>
-              <span class="summary-badge">实时同步</span>
-            </div>
-            <dl class="summary-list" id="paramsSummary"></dl>
-          </aside>
-        </div>
-      </section>
-
-      <section class="panel" id="panel-5" data-panel="5" aria-labelledby="heading-5">
-        <div class="panel-head">
-          <div>
-            <p class="panel-kicker">Step 05</p>
-            <h2 id="heading-5">生成提示词</h2>
-            <p>已根据岗位、模块、UI 与后端参数汇总生成结构化提示词。</p>
-          </div>
-          <span class="panel-badge panel-badge--success" id="promptReadyBadge">已生成</span>
-        </div>
-
-        <div class="result-meta" id="resultMeta"></div>
-
-        <div class="result-toolbar">
-          <div class="result-actions">
-            <button type="button" class="btn btn-primary" id="copyPromptBtn">复制提示词</button>
-            <button type="button" class="btn btn-secondary" id="downloadPromptBtn">下载 .txt</button>
-          </div>
-          <span class="copy-status" id="copyStatus" aria-live="polite"></span>
-        </div>
-
-        <label class="sr-only" for="promptOutput">生成的提示词</label>
-        <textarea id="promptOutput" class="prompt-output" readonly spellcheck="false"></textarea>
-        <p class="result-note">提示词按 Markdown 层级组织，可直接粘贴到支持长文本的 AI 对话或代码生成工具中。</p>
-      </section>
-
-      <footer class="wizard-footer">
-        <p class="step-hint" id="stepHint">步骤 1 / 5 · 先确定工作台面向的岗位</p>
-        <div class="footer-actions">
-          <button type="button" class="btn btn-ghost" id="prevBtn" disabled>上一步</button>
-          <button type="button" class="btn btn-primary" id="nextBtn">下一步：功能模块</button>
-        </div>
-      </footer>
-    </main>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+    <footer class="foot">
+      <span>纯 HTML + CSS + 原生 JavaScript</span>
+      <span>数据仅保存在本地浏览器</span>
+    </footer>
+  </main>
 </body>
 </html>
